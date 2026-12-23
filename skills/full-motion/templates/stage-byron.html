@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: 'GMono'; src: url('file:///root/.claude/skills/short-editing/engine/fonts/GeistMono.ttf'); }
+html,body { margin:0; width:1300px; height:1080px; overflow:hidden; background:#0A0F0C; }
+body { font-family: 'Inter', sans-serif; color:#F2F5F3; -webkit-font-smoothing: antialiased; }
+#stage { position:absolute; inset:0; overflow:hidden; background:#0A0F0C; }
+.glow { position:absolute; border-radius:50%; filter: blur(90px); }
+.abs { position:absolute; will-change: opacity, filter, transform; }
+.g { color:#55E07D; }
+.mono { font-family:'GMono', monospace; letter-spacing:.32em; text-transform:uppercase; }
+#label { left:72px; top:64px; font-weight:700; font-size:34px; letter-spacing:.01em; white-space:nowrap; }
+#label span { display:inline-block; margin-right:.32em; }
+.glass { background: linear-gradient(150deg, rgba(40,60,46,.55), rgba(10,18,13,.85) 60%);
+  border:2px solid rgba(85,224,125,.55); border-radius:28px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08); overflow:hidden; }
+.sheen { position:absolute; top:-40%; right:8%; width:90px; height:180%; transform:rotate(18deg);
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.10), rgba(255,255,255,0)); }
+.big { font-weight:700; letter-spacing:-.03em; text-align:center; white-space:nowrap; }
+.big span { display:inline-block; margin:0 .13em; }
+.row { position:absolute; left:0; width:640px; height:96px; border-radius:22px; display:flex; align-items:center;
+  padding:0 34px; box-sizing:border-box; font-size:36px; font-weight:600; }
+</style></head>
+<body><div id="stage">
+  <div class="glow" id="glowA" style="width:760px;height:560px;background:#135D28;opacity:.75"></div>
+  <div class="glow" id="glowB" style="width:620px;height:520px;background:#0F4A20;opacity:.6"></div>
+  <div class="abs" id="quarter" style="left:-210px;bottom:-210px;width:420px;height:420px;border-radius:50%;background:#55E07D"></div>
+
+  <div style="position:absolute;right:0;top:0;width:260px;height:1080px;background:linear-gradient(90deg,rgba(10,15,12,0),#0A0F0C);z-index:0"></div>
+  <div class="abs" id="label"></div>
+
+  <!-- A: hook, compte TikTok -->
+  <div class="abs glass" id="acct" style="left:260px;top:250px;width:780px;height:470px">
+    <div class="sheen"></div>
+    <div class="mono" style="position:absolute;left:52px;top:44px;font-size:17px;color:#55E07D">Objectif</div>
+    <div style="position:absolute;left:52px;top:92px;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7CF0A0,#1C7A3A 70%);"></div>
+    <div style="position:absolute;left:192px;top:104px;font-size:44px;font-weight:700;letter-spacing:-.02em">@ton.compte</div>
+    <div style="position:absolute;left:192px;top:164px;font-size:26px;color:#9FB3A6;font-weight:500">Compte TikTok</div>
+    <div style="position:absolute;left:52px;top:262px;width:676px;height:2px;background:rgba(85,224,125,.25)"></div>
+    <div style="position:absolute;left:52px;top:296px;">
+      <div id="cSubs" style="font-size:76px;font-weight:700;letter-spacing:-.03em">0</div>
+      <div class="mono" style="font-size:15px;color:#55E07D;margin-top:6px">Abonnés</div></div>
+    <div style="position:absolute;left:400px;top:296px;">
+      <div id="cViews" style="font-size:76px;font-weight:700;letter-spacing:-.03em">0</div>
+      <div class="mono" style="font-size:15px;color:#55E07D;margin-top:6px">Vues / 30 jours</div></div>
+    <div class="abs" id="badge" style="right:44px;top:104px;padding:14px 26px;border-radius:999px;background:#55E07D;color:#0A0F0C;font-weight:800;font-size:26px;letter-spacing:.02em">MONÉTISÉ ✓</div>
+  </div>
+  <div class="abs mono" id="where" style="left:0;width:1300px;top:770px;text-align:center;font-size:24px;color:#55E07D">
+    <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#55E07D;margin-right:16px;vertical-align:2px;box-shadow:0 0 18px #55E07D"></span>Depuis l'Afrique</div>
+
+  <!-- B: tiens-toi tranquille / regarde jusqu'à la fin -->
+  <div class="abs big" id="b1" style="left:0;width:1300px;top:430px;font-size:104px"><span id="b1a">Tiens-toi</span><span id="b1b" class="g">tranquille.</span></div>
+  <div class="abs big" id="b2" style="left:0;width:1300px;top:350px;font-size:88px"><span id="b2a">Regarde</span><span id="b2b">jusqu'à</span><span id="b2c">la</span><span id="b2d" class="g">fin.</span></div>
+  <div class="abs" id="player" style="left:250px;top:560px;width:800px">
+    <div style="height:12px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden"><div id="bar" style="height:100%;width:0;background:#55E07D;border-radius:6px;box-shadow:0 0 22px #55E07D"></div></div>
+    <div class="mono" style="display:flex;justify-content:space-between;margin-top:18px;font-size:18px;color:#9FB3A6"><span id="tnow">0:00</span><span>0:20</span></div>
+  </div>
+
+  <!-- C: thématique -->
+  <div class="abs" id="topics" style="left:330px;top:300px;width:640px;height:480px"></div>
+
+  <!-- D: étapes -->
+  <div class="abs glass" id="step" style="left:250px;top:240px;width:800px;height:470px">
+    <div class="sheen"></div>
+    <div class="mono" style="position:absolute;left:56px;top:48px;font-size:17px;color:#9FB3A6">Étape</div>
+    <div id="stepNum" class="abs" style="left:56px;top:82px;font-size:120px;font-weight:700;color:#55E07D;letter-spacing:-.04em">01</div>
+    <div id="stepTitle" class="abs" style="left:56px;top:240px;font-size:66px;font-weight:700;letter-spacing:-.03em"></div>
+    <div id="stepSub" class="abs" style="left:56px;top:338px;font-size:32px;font-weight:500;color:#C9D6CD;white-space:nowrap"></div>
+  </div>
+  <div class="abs" id="dashes" style="left:530px;top:740px;display:flex;gap:18px">
+    <div class="dash" style="width:66px;height:6px;border-radius:3px"></div>
+    <div class="dash" style="width:66px;height:6px;border-radius:3px"></div>
+    <div class="dash" style="width:66px;height:6px;border-radius:3px"></div>
+  </div>
+
+  <!-- E: allons-y -->
+  <div class="abs big" id="go" style="left:0;width:1300px;top:400px;font-size:170px">Allons-y<span class="g" style="margin:0">.</span></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const qo = x => 1 - Math.pow(1 - clamp(x), 4);
+// blur-in at `a`, blur-out at `b`
+function vis(el, t, a, b = 1e9, { dur = .38, out = .26, dy = 14, sc = 0 } = {}) {
+  const i = qo((t - a) / dur), o = clamp((t - b) / out), v = i * (1 - o);
+  el.style.opacity = v.toFixed(3);
+  el.style.filter = v > .995 ? 'none' : `blur(${((1 - i) * 12 + o * 10).toFixed(2)}px)`;
+  el.style.transform = `translateY(${((1 - i) * dy - o * 8).toFixed(2)}px) scale(${(1 + (1 - i) * sc).toFixed(4)})`;
+  el.style.visibility = v < .002 ? 'hidden' : 'visible';
+}
+const fmt = n => Math.round(n).toLocaleString('fr-FR').replace(/ | /g, ' ');
+
+// top-left label: segments of [word, at, green]
+const SEGS = [
+  [2.40, 6.95, [['COMMENT', 2.58], ['CRÉER', 4.19], ['UN', 4.56], ['COMPTE', 4.71], ['TIKTOK', 5.24], ['MONÉTISÉ', 5.60, 1]]],
+  [11.0, 12.80, [['SI', 11.14], ['CETTE', 11.26], ['THÉMATIQUE', 11.57, 1], ["T'IMPORTE", 12.18]]],
+  [12.95, 15.55, [["N'OUBLIE", 13.11], ['PAS', 13.64]]],
+  [15.80, 18.05, [['NE', 15.91], ['RIEN', 16.03], ['RATER', 16.27, 1]]],
+];
+const label = $('label');
+const segEls = SEGS.map(([a, b, ws]) => {
+  const d = document.createElement('div'); d.className = 'abs'; d.style.left = '0'; d.style.top = '0';
+  d.innerHTML = ws.map(([w, , g]) => `<span class="${g ? 'g' : ''}">${w}</span>`).join(''); label.appendChild(d); return d;
+});
+
+// topics list
+const TOP = ['Créer du contenu', 'Monétisation TikTok', 'Gagner des abonnés', 'Revenus en ligne'];
+const topEls = TOP.map((txt, i) => {
+  const r = document.createElement('div'); r.className = 'row'; r.style.top = (i * 118) + 'px';
+  r.innerHTML = `<span style="flex:1">${txt}</span><span class="ck" style="font-size:34px;color:#0A0F0C">✓</span>`;
+  $('topics').appendChild(r); return r;
+});
+
+const STEPS = [[13.84, '01', 'Like'], [14.38, '02', 'Commente'], [15.21, '03', 'Abonne-toi']];
+const SUB = 'Ne rate rien de mes prochaines vidéos';
+const dashes = [...document.querySelectorAll('.dash')];
+
+window.setT = t => {
+  // background glows drift slowly
+  $('glowA').style.left = (-140 + 60 * Math.sin(t * .22)) + 'px'; $('glowA').style.top = (-160 + 40 * Math.cos(t * .17)) + 'px';
+  $('glowB').style.left = (820 + 50 * Math.cos(t * .19)) + 'px'; $('glowB').style.top = (640 + 40 * Math.sin(t * .23)) + 'px';
+  const q = qo((t - 12.9) / .6) * (1 - clamp((t - 17.9) / .4));
+  $('quarter').style.transform = `scale(${q.toFixed(4)})`; $('quarter').style.transformOrigin = '0% 100%';
+
+  // label
+  SEGS.forEach(([a, b, ws], k) => {
+    const el = segEls[k]; vis(el, t, a, b, { dy: 0 });
+    [...el.children].forEach((s, j) => vis(s, t, ws[j][1], 1e9, { dur: .3, dy: 8 }));
+  });
+
+  // A: account card (hook, readable at frame 0)
+  vis($('acct'), t, -1, 6.95, { sc: .04 });
+  const c = qo(t / 4.6);
+  $('cSubs').textContent = fmt(10000 * c); $('cViews').textContent = fmt(100000 * c);
+  vis($('badge'), t, 5.60, 1e9, { dur: .3, sc: .35, dy: 0 });
+  const lit = qo((t - 5.6) / .4);
+  $('acct').style.borderColor = `rgba(85,224,125,${(.45 + .5 * lit).toFixed(3)})`;
+  $('acct').style.boxShadow = `0 30px 80px rgba(0,0,0,.55), 0 0 ${(60 * lit).toFixed(1)}px rgba(85,224,125,${(.35 * lit).toFixed(3)})`;
+  vis($('where'), t, 6.03, 6.95);
+
+  // B
+  vis($('b1'), t, 7.40, 8.62, { dy: 0 }); vis($('b1a'), t, 7.45); vis($('b1b'), t, 7.98);
+  vis($('b2'), t, 8.66, 10.62, { dy: 0 }); vis($('b2a'), t, 8.71); vis($('b2b'), t, 9.76); vis($('b2c'), t, 10.17); vis($('b2d'), t, 10.29);
+  vis($('player'), t, 8.75, 10.62);
+  const p = clamp((t - 8.75) / 1.6); $('bar').style.width = (p * 100).toFixed(2) + '%';
+  $('tnow').textContent = '0:' + String(Math.round(20 * p)).padStart(2, '0');
+
+  // C
+  vis($('topics'), t, 10.75, 12.82, { dy: 0 });
+  topEls.forEach((r, i) => {
+    vis(r, t, 10.80 + i * .12, 1e9, { dy: 22 });
+    const on = i === 1 ? qo((t - 11.57) / .3) : 0;
+    r.style.background = on > .01 ? `rgba(85,224,125,${on.toFixed(3)})` : 'rgba(255,255,255,.05)';
+    r.style.border = `2px solid rgba(85,224,125,${(.18 + .8 * on).toFixed(3)})`;
+    r.style.color = on > .5 ? '#0A0F0C' : (i === 1 ? '#F2F5F3' : '#7E9285');
+    r.querySelector('.ck').style.opacity = i === 1 ? qo((t - 12.18) / .25).toFixed(3) : '0';
+  });
+
+  // D
+  vis($('step'), t, 12.92, 18.05, { sc: .03 });
+  vis($('dashes'), t, 12.92, 18.05, { dy: 0 });
+  let k = -1; STEPS.forEach(([a], i) => { if (t >= a - .05) k = i; });
+  const sk = Math.max(0, k), [sa, num, title] = STEPS[sk];
+  $('stepNum').textContent = num; $('stepTitle').textContent = k < 0 ? '' : title;
+  vis($('stepNum'), t, k < 0 ? 12.92 : sa, 1e9, { dur: .3, dy: 10 });
+  vis($('stepTitle'), t, sa, 1e9, { dur: .3, dy: 10 });
+  const n = Math.round(SUB.length * clamp((t - 15.68) / 1.75));
+  const cut = SUB.indexOf('prochaines');
+  $('stepSub').innerHTML = SUB.slice(0, Math.min(n, cut)) + (n > cut ? `<span class="g">${SUB.slice(cut, n)}</span>` : '');
+  dashes.forEach((d, i) => { const f = i <= k ? 1 : 0; d.style.background = f ? '#55E07D' : 'rgba(255,255,255,.14)'; d.style.boxShadow = f ? '0 0 14px rgba(85,224,125,.7)' : 'none'; });
+
+  // E
+  vis($('go'), t, 18.20, 1e9, { sc: .12, dy: 0 });
+};
+window.setT(0);
+</script></body></html>

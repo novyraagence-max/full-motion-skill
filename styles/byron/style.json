@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "Byron (vert nuit)",
+  "creator": { "lang": "fr" },
+  "colors": { "paper": "#0A0F0C", "ink": "#F2F5F3", "accent": "#55E07D", "sheet": "#111A14", "line": "#1E3A27", "onAccent": "#0A0F0C" },
+  "font": { "family": "Inter" },
+  "display": { "font": "Inter", "weight": 700, "text": "Inter", "flat": true },
+  "paper": { "bg": "flat", "grain": 0, "tooth": 0, "depth": 1.2, "shadow": "0,0,0" },
+  "layout": { "card": { "x": 1350, "y": 70, "w": 520, "h": 940, "r": 28 } },
+  "captions": { "style": "band", "bg": "none", "upper": true, "size": 44, "weight": 700, "color": "#FFFFFF", "hi": "#55E07D", "maxWords": 6, "shadow": false, "tracking": -0.01 },
+  "pace": { "speed": 1.1 },
+  "visual": "motion",
+  "zoom": { "drift": 0 },
+  "grade": true,
+  "music": { "bpm": 90 },
+  "mix": { "music": -32, "sfx": -30, "duck": 0.6 },
+  "sfx": { "swish": 0, "accents": 0, "kit": { "punch": "assets/sfx/impact-boom.mp3", "gain": { "punch": 0.6 } } },
+  "notes": [
+    "Format 16:9 (format: 'wide') : panneaux à gauche, caméra dans une carte arrondie fixe à droite.",
+    "Fond quasi noir avec 1 ou 2 halos verts flous (#135D28) qui dérivent lentement : à faire en composant HTML overlay, le moteur n'a pas de fond à halos.",
+    "Pas de coupes franches entre panneaux : chaque élément entre en fondu + flou (blur in) et le texte se construit mot par mot.",
+    "Titre en haut à gauche, petites capitales blanches, le mot clé en vert, qui s'écrit au rythme de la voix.",
+    "Phrases fortes : grand texte blanc centré, dernier mot en vert avec un point (« Elles ont de la valeur. »).",
+    "Chiffres : compteur qui défile (59 → 60), sous-titre en mono espacé vert minuscule (« IMAGES PAR SECONDE »).",
+    "Étapes : carte en verre sombre bordée de vert, « ÉTAPE » minuscule, numéro 01/02/03 en vert, titre avec un mot vert, barre de progression en tirets sous la carte, quart de cercle vert plein en bas à gauche.",
+    "Écrans : fenêtre de navigateur sombre (localhost), barre de prompt qui se tape, captures en grille de vignettes.",
+    "Plein écran caméra pour les passages directs, avec un seul mot en capitales vertes à gauche (COULEURS, TIMINGS).",
+    "Aucun zoom ni punch-in sur la caméra.",
+    "Son : nappe musicale calme et discrète, un seul impact sur le moment fort (logo / révélation). Jamais de clic ni de whoosh à chaque élément."
+  ]
+}
